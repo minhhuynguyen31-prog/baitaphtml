@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* Tổng thể form */
+    .form-container {
+        width: 450px;
+        font-family: Arial, sans-serif;
+        border: 1px solid #add8e6;
+        /* Viền xanh nhạt bên ngoài */
+        background-color: #f3f17f;
+        /* Nền xanh rất nhạt */
+    }
+
+    /* Tiêu đề màu cam */
+    h2 {
+        background-color: #09e8f4;
+        color: rgb(6, 10, 237);
+      
+        margin: 0;
+        padding: 10px;
+        text-transform: uppercase;
+        font-size: 18px;
+    }
+
+    /* Vùng nội dung bên trong */
+    .content {
+        padding: 15px;
+        color: #00008b;
+        /* Chữ xanh đậm cho nhãn chính */
+    }
+
+    /* Căn chỉnh dòng Họ tên và Email */
+    .row {
+        display: flex;
+        margin-bottom: 10px;
+    }
+
+    .label-main {
+        width: 80px;
+        display: inline-block;
+    }
+
+    input[type="text"] {
+        width: 250px;
+        border: 1px solid #999;
+    }
+
+
+    /* Nút bấm */
+    .button-group {
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+        background-color: #d3d3d3;
+        border: 1px solid #666;
+        padding: 3px 10px;
+        cursor: pointer;
+        box-shadow: 1px 1px 2px #888;
+    }
+</style>
+<body>
+    <form action="" class="form-container">
+        <h2>Đăng ký học viên</h2>
+        <div class="content">
+            <div class="row"><span class="label-main">họ và tên</span>
+                <input name="yourname" type="text">
+            </div>
+            <div class="row"><span class="label-main">ngày sinh</span>
+                <input name="date" type="date">
+            </div>
+            <div class="row"><span class="label-main">giới tính</span>
+                <label for=""><input type="radio" value="men">nam</label>
+                <label for=""><input type="radio" value="women">nữ</label>
+            </div>
+            <div class="row"><span class="label-main">địa chỉ</span>
+                <textarea name="adress" id=""></textarea>
+            </div>
+            <div class="row"><span class="label-main">lớp </span>
+                <select name="class" id="" >
+                    <option value="chose">chọn lớp</option>
+                    <option value="">A1</option>
+                    <option value="">A2</option>
+                    <option value="">A3</option>
+                </select>
+            </div>
+            <div class="row"><span class="label-main">email</span>
+                <input name="email" type="text">
+            </div>
+            <div class="row"><span class="label-main">điện thoại</span>
+                <input type="number" name="number">
+            </div>
+            <div class="button-group">
+                <input type="submit" value="Gửi thông tin">
+                <input type="reset" value="Nhập lại">
+            </div>
+
+
+        </div>
+
+    </form>
+</body>
+
+</html>
