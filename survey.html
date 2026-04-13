@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container {
+        width: 800x;
+        font-family: Arial, sans-serif;
+        border-style: solid;
+        /* Định dạng viền nét liền */
+        border-width: 1px;
+        /* Độ dày viền */
+
+        /* Định màu sắc riêng cho từng cạnh */
+        border-top-color: #222222;
+        /* Màu đậm (Đen) - Trên */
+        border-bottom-color: #cccccc;
+        /* Màu nhạt (Xám) - Dưới */
+
+        /* Tùy chọn: Màu cho hai bên */
+        border-left-color: #fffdfd;
+        /* Màu trung bình - Trái */
+        border-right-color: #ffffff;
+        /* Màu trung bình - Phải */
+        background-color: #ffffff;
+        /* Nền xanh rất nhạt */
+    }
+
+    .row {
+        display: flex;
+        margin-bottom: 10px;
+        font-weight: bold;
+        flex-direction: column;
+        
+
+        padding: 15px;         /* Tạo khoảng cách rộng rãi để dễ bấm */
+        
+        border-radius: 8px;
+        cursor: pointer;       /* Biến con trỏ thành hình bàn tay khi rê vào */
+        transition: all 0.3s ease;
+        border: 2px solid transparent; /* Tránh nhảy khung */
+        background-color: #f9f9f9;
+    }
+
+    table {
+        
+        border-collapse: collapse;
+        width: 65%;
+    }
+
+    td {
+        text-align: center;
+        width: 150px;
+        padding: 8px;
+        border: 1px solid #747171;
+    }
+
+    th {
+        border: 1px solid #747171;
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr:nth-child(odd) {
+        background-color: #dddddd;
+    }
+
+    input[type="submit"] {
+        width: 150px;
+       
+    }
+
+    .chose{
+        width: 500px;
+    }
+   
+
+    /* Màu vàng nhạt khi nhóm được kích hoạt */
+    .row.active {
+        background-color: #fff9c4; /* Vàng nhạt */
+        border: 1px solid #fbc02d; /* Viền vàng đậm hơn một chút cho rõ */
+    }
+
+
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const groups = document.querySelectorAll('.row');
+
+        groups.forEach(group => {
+            group.addEventListener('click', function(event) {
+                // Xóa màu của tất cả các nhóm
+                groups.forEach(g => g.classList.remove('active'));
+                
+                // Thêm màu cho nhóm vừa click
+                this.classList.add('active');
+            });
+        });
+    });
+</script>
+
+<body>
+    <header class="container">
+        <h2>Market Research Survey</h2>
+        <p>take a few moments to complete this satisfaction survey.</p>
+    </header>
+    <form action="">
+        <div class="row"><span class="label-main">what is your range</span>
+            <select name="age" class="chose">
+                <option value="">18-24</option>
+                <option value="">25-34</option>
+                <option value="">35-50</option>
+                <option value="">50+</option>
+            </select>
+        </div>
+        <div class="row"><span class="label-main">What is your yearly income range? </span>
+            <select name="salary" class="chose">
+                <option value="">$0-$25,000</option>
+                <option value="">$25,000-$50,000</option>
+                <option value="">$50,000-$100,000</option>
+                <option value="">$100,000+</option>
+            </select>
+        </div>
+        <div class="row"><span class="label-main">Gender Identity</span>
+            <label for=""><input type="radio" name="sex" value="men">male</label>
+            <label for=""><input type="radio" name="sex" value="women">female</label>
+            <label for=""><input type="radio" name="sex" value="nonbinary">nonbinary</label>
+            <label for=""><input type="radio" name="sex" value="other">other</label>
+            <input type="text" class="chose">
+        </div>
+        <div class="row"><span class="label-main">Which of the following products have your purchased in the last 2
+                months. Please check all that apply.</span>
+            <label for=""><input type="checkbox" name="Product" value="Product 1">Product 1</label>
+            <label for=""><input type="checkbox" name="Product" value="Product 2">Product 2</label>
+            <label for=""><input type="checkbox" name="Product" value="Product 3">Product 3</label>
+        </div>
+        <div class="row"><span class="label-main">How often would you use our new product?</span>
+            <label for=""><input type="radio" name="time" value="Daily">Daily</label>
+            <label for=""><input type="radio" name="time" value="Weekly">Weekly</label>
+            <label for=""><input type="radio" name="time" value="Monthly">Monthly</label>
+        </div>
+        <div class="row"><span class="label-main">What would you pay for the new product?</span>
+
+        </div>
+        $ <input type="text" inputmode="numeric" pattern="[0-9]*" style="width: 40px;"> . <input type="text"
+            inputmode="numeric" pattern="[0-9]*" style="width: 10px;">
+
+        <div class="row"><span class="label-main">what features would you like to see in the new product</span>
+            <textarea name="adress" id=""></textarea>
+        </div>
+
+        <table border="1">
+            <tr>
+                <th></th>
+                <td>strongly disagree</td>
+                <td>disagree</td>
+                <td>agree</td>
+                <td>strongly agree</td>
+            </tr>
+            <tr>
+                <th>our products are price fairly</th>
+                <td><input type="radio" name="score"><br />1</td>
+                <td><input type="radio" name="score"><br />2</td>
+                <td><input type="radio" name="score"><br />3</td>
+                <td><input type="radio" name="score"><br />4</td>
+            </tr>
+            <tr>
+                <th>our products are high quality</th>
+                <td><input type="radio" name="score"><br />1</td>
+                <td><input type="radio" name="score"><br />2</td>
+                <td><input type="radio" name="score"><br />3</td>
+                <td><input type="radio" name="score"><br />4</td>
+            </tr>
+            <tr>
+                <th>you would recommend our product to a friend or coworker</th>
+                <td><input type="radio" name="score"><br />1</td>
+                <td><input type="radio" name="score"><br />2</td>
+                <td><input type="radio" name="score"><br />3</td>
+                <td><input type="radio" name="score"><br />4</td>
+            </tr>
+
+
+        </table> <br/>
+
+        <input type="submit" value="submit">
+
+    </form>
+
+
+</body>
+
+</html>
